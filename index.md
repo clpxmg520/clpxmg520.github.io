@@ -22,6 +22,7 @@ body{
   padding:30px;
   background: rgba(255,255,255,0.82);
   border-radius:16px;
+  text-align: center;
 }
 </style>
 

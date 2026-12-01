@@ -1,0 +1,8 @@
+title: clpxmg520 的博客
+description: 我的学习笔记
+author: clpxmg520
+url: "https://clpxmg520.github.io"
+baseurl: ""
+theme: minima
+plugins:
+  - jekyll-feed

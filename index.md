@@ -6,6 +6,4 @@ layout: home
 这里是我的学习笔记✨
 
 ## 文章列表
-{% for post in site.posts %}
-- {{ post.date | date: "%Y-%m-%d" }} → [{{ post.title }}]({{ post.url }})
-{% endfor %}
+- [我的第一篇文章](2026/12/02/我的第一篇文章.html)

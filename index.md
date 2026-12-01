@@ -41,6 +41,10 @@ body{
 <!-- 白框内图片 -->
 <img src="https://i.ibb.co/7d4rBkjP/38b5688bc7aee3577453bdbdd6e9c059.jpg" width="400">
 
+<a href="https://ibb.co/Z66TRkZ4">
+  <img src="https://i.ibb.co/jvv491p0/19128ec873c29eb3968746fe9dc58f98.jpg" alt="图片" width="400">
+</a>
+
 ---
 
 ## 文章列表

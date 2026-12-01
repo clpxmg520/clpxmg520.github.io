@@ -2,7 +2,15 @@
 layout: null
 title: 陈丽萍的博客
 ---
-<head>
+<head><!-- 编码，防止中文乱码 -->
+<meta charset="UTF-8">
+<!-- 移动端适配，非常重要，谷歌移动端优先索引 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 页面描述，谷歌搜索结果里展示的摘要，最重要！ -->
+<meta name="description" content="陈丽萍的个人博客，记录学习笔记、生活日常，分享个人照片与随笔。">
+<!-- 告诉爬虫：允许抓取、允许追踪页面内链接 -->
+<meta name="robots" content="index, follow">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="陈丽萍的个人博客，记录日常与学习笔记。">

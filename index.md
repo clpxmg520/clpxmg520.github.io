@@ -38,11 +38,17 @@ body{
 # 陈丽萍的博客
 欢迎来到我的博客✨ 这里用来记录日常学习笔记
 
-<!-- 白框内图片 -->
+<!-- 第1张图 -->
 <img src="https://i.ibb.co/7d4rBkjP/38b5688bc7aee3577453bdbdd6e9c059.jpg" width="400">
 
+<!-- 第2张图，点击查看原图 -->
 <a href="https://ibb.co/Z66TRkZ4">
   <img src="https://i.ibb.co/jvv491p0/19128ec873c29eb3968746fe9dc58f98.jpg" alt="图片" width="400">
+</a>
+
+<!-- 第3张图，点击查看原图 -->
+<a href="https://ibb.co/Fk6dpnhC">
+  <img src="https://i.ibb.co/MynJd9gQ/48d3c832b8566416249b4d1153fd3751.jpg" alt="图片" width="400">
 </a>
 
 ---

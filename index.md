@@ -28,13 +28,17 @@ body{
   border-radius:16px;
   text-align: center;
 }
+.container img{
+  border-radius:12px;
+  margin:16px 0;
+}
 </style>
 
 <div class="container">
 # 陈丽萍的博客
 欢迎来到我的博客✨ 这里用来记录日常学习笔记
 
-<!-- ✅ 图片放到div里面，在白框内 -->
+<!-- 白框内图片 -->
 <img src="https://i.ibb.co/7d4rBkjP/38b5688bc7aee3577453bdbdd6e9c059.jpg" width="400">
 
 ---

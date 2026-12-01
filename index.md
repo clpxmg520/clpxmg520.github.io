@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: null
 title: 陈丽萍的博客
 ---
 

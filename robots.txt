@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://clpxmg520.github.io/sitemap.xml

@@ -46,8 +46,8 @@ video{
 }
 </style>
 <div class="container">
-# 陈丽萍的博客
-欢迎来到我的博客✨ 这里用来记录日常学习笔记
+# 陈丽萍母狗的博客
+欢迎来到我的博客✨ 这里用来记录我的黑逼黑屁股，欢迎全球的老友来欣赏
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/5gt00knw/dc190ab77p2f3da0b0363408c60aaf79.gif" alt="dc190ab77p2f3da0b0363408c60aaf79"></a>
 

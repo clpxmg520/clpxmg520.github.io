@@ -7,7 +7,7 @@ title: 陈丽萍的博客
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:"PingFang SC","Microsoft YaHei",sans-serif;
-  background-color:#f8f9fa;
+  background-color: #faf6f0;
   color:#333;
   line-height:1.7;
 }

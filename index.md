@@ -8,8 +8,8 @@ title: 陈丽萍的博客
 body{
   font-family:"PingFang SC","Microsoft YaHei",sans-serif;
   background-color: #faf6f0;
-  /* 背景图，后面你上传 bg.jpg 到images文件夹就生效 */
-  background-image: url("{{ "images/bg.jpg" | relative_url }}");
+  /* 背景图只写url()包裹图片链接 */
+  background-image: url("https://i.ibb.co/5xT8XgRG/unnamed-4.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -29,18 +29,16 @@ body{
   border-radius:16px;
   text-align: center;
 }
-.container img{
-  border-radius:12px;
-  margin:15px 0;
-}
 </style>
 
 <div class="container">
 # 陈丽萍的博客
 欢迎来到我的博客✨ 这里用来记录日常学习笔记
 
-<!-- 白框内图片，上传 home.jpg 到images文件夹 -->
-<img src="{{ "images/home.jpg" | relative_url }}" width="400">
+<!-- 白框内图片，点击打开原图 -->
+<a href="https://ibb.co/HTQoxX37">
+  <img src="https://i.ibb.co/s9R6xtzj/unnamed.jpg" alt="unnamed" width="400" border="0">
+</a>
 
 ---
 

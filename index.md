@@ -8,8 +8,7 @@ title: 陈丽萍的博客
 body{
   font-family:"PingFang SC","Microsoft YaHei",sans-serif;
   background-color: #faf6f0;
-  /* 背景图只写url()包裹图片链接 */
-  background-image: url("https://i.ibb.co/5xT8XgRG/unnamed-4.jpg");
+  background-image: url("https://i.ibb.co/MynJd9gQ/48d3c832b8566416249b4d1153fd3751.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -35,10 +34,8 @@ body{
 # 陈丽萍的博客
 欢迎来到我的博客✨ 这里用来记录日常学习笔记
 
-<!-- 白框内图片，点击打开原图 -->
-<a href="https://ibb.co/HTQoxX37">
-  <img src="https://i.ibb.co/s9R6xtzj/unnamed.jpg" alt="unnamed" width="400" border="0">
-</a>
+<!-- ✅ 图片放到div里面，在白框内 -->
+<img src="https://i.ibb.co/7d4rBkjP/38b5688bc7aee3577453bdbdd6e9c059.jpg" width="400">
 
 ---
 

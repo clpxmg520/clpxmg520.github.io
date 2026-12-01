@@ -9,14 +9,13 @@ body{
   body{
   font-family:"PingFang SC","Microsoft YaHei",sans-serif;
   background-color: #faf6f0;
-  <a href="https://ibb.co/Fk6dpnhC"><img src="https://i.ibb.co/MynJd9gQ/48d3c832b8566416249b4d1153fd3751.jpg" alt="48d3c832b8566416249b4d1153fd3751" border="0"></a>
+  background-image: <a href="https://ibb.co/Fk6dpnhC"><img src="https://i.ibb.co/MynJd9gQ/48d3c832b8566416249b4d1153fd3751.jpg" alt="48d3c832b8566416249b4d1153fd3751" border="0"></a>
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
   color:#333;
   line-height:1.7;
-}
 }
 /* 隐藏 default 布局自带的顶部标题栏 */
 header{

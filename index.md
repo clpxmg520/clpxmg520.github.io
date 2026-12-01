@@ -65,7 +65,7 @@ body{
 <a href="https://ibb.co/PvQ1JDFK">
 <img src="https://i.ibb.co/7d4rBkjP/38b5688bc7aee3577453bdbddd6e9c059.jpg" alt="38b5688bc7aee3577453bdbddd6e9c059" width="400">
 </a>
-
+<a href="https://ibb.co/67PX6kj9"><img src="https://i.ibb.co/Tx8Wzs9j/5c6e1520b22be851f129c6c4e3b83844.jpg" alt="5c6e1520b22be851f129c6c4e3b83844" border="0"></a>            
 <!-- ==========本地视频在这里========== -->
 <video width="400" controls>
   <source src="{{ "videos/video1.mp4" | relative_url }}" type="video/mp4">

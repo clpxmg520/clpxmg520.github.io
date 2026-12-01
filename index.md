@@ -15,10 +15,14 @@ body{
   background-attachment: fixed;
   color:#333;
   line-height:1.7;
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .container{
   max-width:720px;
-  margin:60px auto;
   padding:30px;
   background: rgba(255,255,255,0.82);
   border-radius:16px;
@@ -29,6 +33,9 @@ body{
 <div class="container">
 # 陈丽萍的博客
 欢迎来到我的博客✨ 这里用来记录日常学习笔记
+
+<!-- ✅ 图片放到div里面，在白框内 -->
+<img src="https://i.ibb.co/7d4rBkjP/38b5688bc7aee3577453bdbdd6e9c059.jpg" width="400">
 
 ---
 

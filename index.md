@@ -67,6 +67,10 @@ body{
   你的浏览器不支持视频播放
 </video>
 
+
+https://github.com/user-attachments/assets/8ae66ca8-0153-48a8-a0b1-01162248b3ae
+
+
 ## 文章列表
 {% for post in site.posts %}
 - [{{ post.title }}]({{ post.url }}) {{ post.date | date:"%Y-%m-%d" }}

@@ -11,48 +11,57 @@ body{
   color:#333;
   line-height:1.7;
 }
+/* 隐藏 default 布局自带的顶部标题栏 */
+header{
+  display: none !important;
+}
 .container{
   max-width:720px;
-  margin:40px auto;
+  margin:60px auto;
   padding:0 20px;
 }
 .header{
   text-align:center;
   margin-bottom:40px;
-  padding-bottom:20px;
-  border-bottom:1px solid #eee;
+  padding-bottom:24px;
+  border-bottom:1px solid #e5e7eb;
 }
 .header h1{
-  font-size:28px;
-  color:#222;
-  margin-bottom:10px;
+  font-size:32px;
+  color:#111;
+  margin-bottom:12px;
 }
 .desc{
-  color:#666;
-  font-size:16px;
+  color:#6b7280;
+  font-size:17px;
+}
+h3{
+  font-size:20px;
+  color:#222;
+  margin-bottom:20px;
 }
 .post-list{
   list-style:none;
 }
 .post-item{
-  background:#fff;
-  padding:18px 22px;
-  border-radius:12px;
-  margin-bottom:16px;
-  box-shadow:0 2px 8px rgba(0,0,0,0.06);
-  transition:0.2s;
+  background:#ffffff;
+  padding:20px 24px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
 }
 .post-item:hover{
-  transform:translateY(-2px);
-  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
 }
 .post-date{
-  font-size:13px;
-  color:#999;
-  margin-bottom:6px;
+  font-size:14px;
+  color:#9ca3af;
+  margin-bottom:8px;
 }
 .post-item a{
-  font-size:18px;
+  font-size:19px;
   color:#2563eb;
   text-decoration:none;
 }
@@ -67,7 +76,7 @@ body{
     <div class="desc">欢迎来到我的博客✨ 这里用来记录日常学习笔记</div>
   </div>
 
-  <h3 style="margin-bottom:18px;">文章列表</h3>
+  <h3>文章列表</h3>
   <ul class="post-list">
     {% for post in site.posts %}
     <li class="post-item">
@@ -75,5 +84,8 @@ body{
       <a href="{{ post.url }}">{{ post.title }}</a>
     </li>
     {% endfor %}
+    {% if site.posts.size == 0 %}
+    <li style="text-align:center;color:#888;padding:20px;">暂无文章</li>
+    {% endif %}
   </ul>
 </div>

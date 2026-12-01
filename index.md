@@ -39,7 +39,7 @@ body{
 # 陈丽萍的博客
 欢迎来到我的博客✨ 这里用来记录日常学习笔记
 
-<!-- 第1张图 -->
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/5gt00knw/dc190ab77p2f3da0b0363408c60aaf79.gif" alt="dc190ab77p2f3da0b0363408c60aaf79" border="0"></a>
 <a href="https://ibb.co/mVZDJvPL">
 <img src="https://i.ibb.co/G4Yx74mK/060c59b8avfd814c20a59edd0bf701dd.jpg" alt="060c59b8avfd814c20a59edd0bf701dd" width="400">
 </a>

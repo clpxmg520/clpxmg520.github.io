@@ -66,12 +66,8 @@ body{
 <a href="https://ibb.co/B2G6rxbK"><img src="https://i.ibb.co/nMB1nv98/b14a96392h2722ebcd4508308f10dcc4.jpg" alt="风景照片"></a>
 <a href="https://ibb.co/0j7fwcvf"><img src="https://i.ibb.co/xSkM4DdM/IMG-20210320-061721.jpg" alt="日常记录"></a>
 <a href="https://ibb.co/PvQ1JDFK"><img src="https://i.ibb.co/7d4rBkjP/38b5688bc7aee3577453bdbddd6e9c059.jpg" alt="随拍照片"></a>
-<a href="https://ibb.co/fzC1Vqw5"><img src="https://i.ibb.co/9kq8mc5L/06aff7f9che9c3e8d36041d007586d57.jpg" alt="生活照片"></a>
-<a href="https://ibb.co/60zzbndG"><img src="https://i.ibb.co/Xx11p2w6/cb44f3426hdbc3d805f4939cd2074b79.jpg" alt="日常随拍"></a>
-<a href="https://ibb.co/YBZS0C22"><img src="https://i.ibb.co/r2shdjkk/4cb3132cagdf53237894f098479b771e.jpg" alt="留念照片"></a>
-<a href="https://ibb.co/KxNkNCYC"><img src="https://i.ibb.co/nM3v3hTh/E78442-DFB683843-F3826-E310-F4-E07610.jpg" alt="风景随拍"></a>
-<a href="https://ibb.co/zkqWsGK"><img src="https://i.ibb.co/VKf0V2X/3-A6-CE14397993-D3749-E61-D2-BC9-FE4-DF6.jpg" alt="生活随拍"></a>
-<a href="https://ibb.co/chzFV1mV"><img src="https://i.ibb.co/k2Y8vxdv/EB0-C6-C321-D1-BD095630-A207663-B2-DD5-C.jpg" alt="户外照片"></a>
+<a href="https://ibb.co/2p4Y6YV"><img src="https://i.ibb.co/gcKF7Fq/06aff7f9che9c3e8d36041d007586d57.jpg" alt="06aff7f9che9c3e8d36041d007586d57" border="0"></a>
+<a href="https://ibb.co/ymgf6TvW"><img src="https://i.ibb.co/V0Mjgyn2/dd8a20002k86857264e797d7a0924996.jpg" alt="dd8a20002k86857264e797d7a0924996" border="0"></a>
 <a href="https://ibb.co/67PX6kj9"><img src="https://i.ibb.co/Tx8Wzs9j/5c6e1520b22be851f129c6c4e3b83844.jpg" alt="日常留念"></a>
 <a href="https://ibb.co/Z66TRkZ4"><img src="https://i.ibb.co/jvv491p0/19128ec873c29eb3968746fe9dc58f98.jpg" alt="风景照"></a>
 <a href="https://ibb.co/qLTt83tj"><img src="https://i.ibb.co/KcTMgpMh/unnamed-9.jpg" alt="生活随拍"></a>

@@ -60,8 +60,7 @@ body{
 <div class="container">
 <h1>陈丽萍的博客</h1>
 <p>欢迎来到我的博客✨ 这里用来记录日常学习笔记</p>
-<a href="https://imgbb.com/"><img src="https://i.ibb.co/5gt00knw/dc190ab77p2f3da0b0363408c60aaf79.gif" alt="动态装饰图"></a>
-<div class="img-grid">
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/FbDn4XfD/dc190ab77p2f3da0b0363408c60aaf79.gif" alt="dc190ab77p2f3da0b0363408c60aaf79" border="0"></a>
 <a href="https://ibb.co/mVZDJvPL"><img src="https://i.ibb.co/G4Yx74mK/060c59b8avfd814c20a59edd0bf701dd.jpg" alt="生活随拍"></a>
 <a href="https://ibb.co/4wZgNzBT"><img src="https://i.ibb.co/SDX7vbkn/IMG-20210320-064020.jpg" alt="户外留念"></a>
 <a href="https://ibb.co/B2G6rxbK"><img src="https://i.ibb.co/nMB1nv98/b14a96392h2722ebcd4508308f10dcc4.jpg" alt="风景照片"></a>

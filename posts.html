@@ -6,64 +6,85 @@
     <title>文章 · 陈丽萍的博客</title>
     <meta name="description" content="陈丽萍博客的文章列表：学习笔记、生活随想、建站记录。">
     <style>
+        :root{
+            --dark:#2c3e50; --dark-2:#3d566e; --blue:#3498db; --bg:#f8f9fa;
+            --paper:#fff; --ink:#2b2b2b; --soft:#7a7f85; --line:#eceff1;
+            --shadow:0 4px 18px rgba(44,62,80,.10); --radius:16px;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
-            background-color: #f8f9fa; color: #333; line-height: 1.7;
+            background: var(--bg); color: var(--ink); line-height: 1.75;
         }
-        header { background: #2c3e50; color: #fff; padding: 32px 20px; text-align: center; }
-        header h1 { font-size: 26px; }
-        header .desc { color: #ddd; margin-top: 6px; }
-        nav { background: #34495e; text-align: center; padding: 12px; }
-        nav a {
-            color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px;
-            display: inline-block; padding: 4px 2px;
-        }
-        nav a:hover { color: #3498db; }
-        nav a.active { color: #3498db; border-bottom: 2px solid #3498db; }
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        a { color: var(--blue); text-decoration: none; }
+        a:hover { color: #217ab8; }
 
-        /* 分类筛选标签 */
+        nav {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--dark); text-align: center; padding: 14px 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.12);
+        }
+        nav a { color: #fff; margin: 0 15px; font-size: 15px; display: inline-block; padding: 4px 2px; }
+        nav a:hover { color: var(--blue); }
+        nav a.active { color: var(--blue); border-bottom: 2px solid var(--blue); }
+
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            color: #fff; text-align: center; padding: 44px 20px 36px;
+        }
+        .hero h1 { font-size: 28px; letter-spacing: 1px; }
+        .hero .desc { color: #d6dde3; margin-top: 8px; font-size: 16px; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 34px 20px; }
+        .section-title {
+            font-size: 21px; color: var(--dark); margin-bottom: 18px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .section-title::before { content:""; width: 6px; height: 20px; border-radius: 3px; background: var(--blue); }
+
         .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
         .filters button {
-            border: 1px solid #e0e0e0; background: #fff; color: #555;
-            border-radius: 999px; padding: 6px 16px; font-size: 14px; cursor: pointer;
-            transition: all .2s;
+            border: 1px solid var(--line); background: var(--paper); color: #555;
+            border-radius: 999px; padding: 7px 18px; font-size: 14px; cursor: pointer; transition: all .2s;
         }
-        .filters button.active, .filters button:hover {
-            background: #3498db; color: #fff; border-color: #3498db;
-        }
+        .filters button.active, .filters button:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 
         .post-card {
-            background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 18px;
-            box-shadow: 0 2px 10px rgba(0,0,0,.08);
-            transition: transform .2s, box-shadow .2s;
+            background: var(--paper); border-radius: var(--radius); padding: 26px; margin-bottom: 18px;
+            box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s;
         }
-        .post-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
-        .post-card h3 { font-size: 19px; color: #2c3e50; margin-bottom: 8px; }
-        .post-card .meta { font-size: 13px; color: #888; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 14px; }
+        .post-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44,62,80,.16); }
+        .post-card h3 { font-size: 19px; color: var(--dark); margin-bottom: 10px; }
+        .post-card .meta { font-size: 13px; color: var(--soft); margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
         .post-card p { color: #555; font-size: 15px; }
         .tag {
-            display: inline-block; font-size: 12px; color: #3498db;
+            display: inline-block; font-size: 12px; color: var(--blue);
             background: #ecf5fb; border-radius: 999px; padding: 2px 10px;
         }
-        .readmore { display: inline-block; margin-top: 12px; color: #3498db; text-decoration: none; font-size: 14px; }
-        .empty { text-align: center; color: #888; padding: 40px 0; }
-        footer { text-align: center; padding: 20px; color: #666; font-size: 14px; }
-        @media (max-width: 520px) { nav a { margin: 0 8px; font-size: 14px; } }
+        .readmore { display: inline-block; margin-top: 14px; font-size: 14px; }
+        .empty { text-align: center; color: var(--soft); padding: 40px 0; }
+        footer { text-align: center; padding: 26px 20px; color: var(--soft); font-size: 14px; }
+
+        @media (max-width: 520px) {
+            nav a { margin: 0 9px; font-size: 14px; }
+            .hero { padding: 34px 18px 28px; }
+            .hero h1 { font-size: 23px; }
+            .post-card { padding: 20px; }
+        }
     </style>
 </head>
 <body>
-    <header>
-        <h1>📝 文章</h1>
-        <div class="desc">学习笔记 · 生活随想 · 建站记录</div>
-    </header>
     <nav>
         <a href="index.html">首页</a>
         <a href="posts.html" class="active">文章</a>
         <a href="gallery.html">相册</a>
         <a href="about.html">关于我</a>
     </nav>
+
+    <header class="hero">
+        <h1>📝 文章</h1>
+        <div class="desc">学习笔记 · 生活随想 · 建站记录</div>
+    </header>
 
     <div class="container">
         <div class="filters" id="filters"></div>
@@ -75,8 +96,6 @@
     </footer>
 
     <script>
-        // ===== 文章数据：新增一篇，照着加一条即可 =====
-        // tags 用于左侧分类筛选；title 标题、date 日期、excerpt 摘要
         const posts = [
             {
                 title: "第一篇博客文章",

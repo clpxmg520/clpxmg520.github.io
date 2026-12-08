@@ -23,7 +23,6 @@
         overflow-x: hidden;
         transition: background 0.35s ease, color 0.35s ease;
     }
-
     /* ===== 顶部导航 ===== */
     nav {
         background: linear-gradient(90deg, #e8703a, #ffa552);
@@ -50,7 +49,6 @@
         cursor: pointer; line-height: 1; transition: background .3s, transform .4s;
     }
     .theme-btn:hover { background: rgba(255,255,255,.34); transform: rotate(20deg) scale(1.08); }
-
     /* ===== 音乐按钮 ===== */
     .music-btn {
         position: fixed; right: 22px; bottom: 22px; width: 54px; height: 54px;
@@ -63,13 +61,10 @@
     .music-btn:hover { transform: scale(1.1); }
     .music-btn.playing { animation: spin 4s linear infinite; }
     @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-
     .container { max-width: 940px; margin: 44px auto; padding: 0 20px; }
-
     /* ===== 滚动淡入 ===== */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity .5s cubic-bezier(.22,.8,.3,1), transform .5s cubic-bezier(.22,.8,.3,1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
-
     /* ===== 卡片 ===== */
     .card {
         background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
@@ -80,7 +75,6 @@
         transition: background .4s ease, box-shadow .4s ease, transform .4s ease;
     }
     .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(232,112,58,.22); }
-
     h1 {
         background: linear-gradient(90deg, #e8703a, #ffa552);
         -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -88,7 +82,6 @@
     }
     h2 { color: #d9631f; font-size: 21px; font-weight: 600; letter-spacing: .5px; margin-bottom: 18px; }
     .subtitle { letter-spacing: 1.5px; font-size: 14px; color: #88776a; margin-bottom: 20px; }
-
     .avatar {
         width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
         border: 6px solid #fff2e6; box-shadow: 0 12px 30px rgba(232,112,58,.3);
@@ -97,9 +90,7 @@
     }
     @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
     @keyframes fadeIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
-
     p { font-size: 16px; color: #544a41; letter-spacing: .4px; line-height: 1.95; margin-bottom: 12px; }
-
     .btn {
         display: inline-block; background: linear-gradient(90deg, #e8703a, #ffa552);
         color: #fff; padding: 13px 32px; border-radius: 30px; text-decoration: none;
@@ -107,7 +98,6 @@
         box-shadow: 0 8px 18px rgba(232,112,58,.32); transition: transform .3s ease, box-shadow .3s ease;
     }
     .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 28px rgba(232,112,58,.42); color:#fff; }
-
     /* ===== 爱好网格 ===== */
     .hobby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; margin-top: 24px; }
     .hobby-item {
@@ -120,7 +110,6 @@
     .hobby-item:hover .hobby-icon { transform: scale(1.18) rotate(-6deg); }
     .hobby-name { font-size: 15px; color: #d9631f; font-weight: 600; letter-spacing: .5px; margin-bottom: 6px; }
     .hobby-desc { font-size: 13px; color: #8c7a6c; line-height: 1.7; margin-bottom: 0; }
-
     /* ===== 相册瀑布流 ===== */
     .gallery {
         background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
@@ -129,6 +118,7 @@
         border: 1px solid rgba(255,255,255,.7);
     }
     .gallery h2 { text-align: center; }
+    .gallery .subtitle { text-align: center; }
     .gallery-grid { column-count: 2; column-gap: 14px; }
     .gallery-item { break-inside: avoid; margin-bottom: 14px; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
     .gallery-item.show { opacity: 1; transform: translateY(0); }
@@ -140,7 +130,6 @@
     .gallery-item img:hover { transform: scale(1.03); box-shadow: 0 14px 28px rgba(232,112,58,.32); }
     @media (min-width: 760px) { .gallery-grid { column-count: 3; } .gallery { padding: 40px 32px; } }
     @media (max-width: 400px) { .gallery-grid { column-count: 1; } .gallery { padding: 30px 16px; } }
-
     /* ===== 联系按钮 ===== */
     .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
     .contact-link {
@@ -153,9 +142,7 @@
         border-color: transparent; transform: translateY(-3px);
         box-shadow: 0 10px 22px rgba(232,112,58,.3);
     }
-
     footer { text-align: center; padding: 36px; color: #7a6555; font-size: 13px; letter-spacing: .5px; }
-
     /* ===== 图片放大预览 ===== */
     .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
     .lightbox.show { display: flex; }
@@ -174,7 +161,6 @@
     }
     .lb-close:hover { background: rgba(255,255,255,.3); }
     .lightbox-tip { position: absolute; bottom: 22px; width: 100%; text-align: center; color: rgba(255,255,255,.6); font-size: 13px; pointer-events: none; }
-
     /* ===== 深色模式 ===== */
     body.dark { background: rgba(20,14,8,.9); color: #e0d2c4; }
     body.dark nav { background: linear-gradient(90deg, #8a3f16, #a85a1f); }
@@ -189,7 +175,6 @@
     body.dark .hobby-desc { color: #b09a88; }
     body.dark .contact-link { color: #ffb26b; border-color: #ffb26b; }
     body.dark footer { color: #a08872; }
-
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation: none !important; transition: none !important; }
         .reveal, .gallery-item { opacity: 1 !important; transform: none !important; }
@@ -207,7 +192,6 @@
         </div>
         <button class="theme-btn" id="themeBtn" title="切换深色模式">🌙</button>
     </nav>
-
     <div class="container">
         <!-- 首页 -->
         <div class="card reveal" id="home">
@@ -215,52 +199,49 @@
             <p class="subtitle">收集日常碎片，储存所有浪漫✨</p>
             <img class="avatar" src="%E9%99%88%E4%B8%BD%E8%90%8D8.jpg" alt="个人头像">
             <p>在这里收集生活里的小美好，随心记录，慢慢分享。</p>
-<p>保持热爱，认真享受每一天✨</p>
+            <p>保持热爱，认真享受每一天✨</p>
             <a class="btn" href="#gallery">看看我性感的照片呀 📸</a>
         </div>
-
         <!-- 关于我 -->
         <div class="card reveal" id="about">
-           <h1>关于我</h1>
-<p>哈喽～我是陈丽萍😊</p>
-<p>喜欢拍照，爱折腾新鲜事物，一点点搭建出这个专属小站点！</p>
-<p>这里是我的线上自留地，存放着喜欢的照片和生活碎片。</p>
-<p>想到什么就记录什么，随性更新，不受条条框框约束。</p>
-<p>很高兴你来到这里，欢迎逛逛，期待和你交流！</p>
-
+            <h1>关于我</h1>
+            <p>哈喽～我是陈丽萍😊</p>
+            <p>喜欢拍照，爱折腾新鲜事物，一点点搭建出这个专属小站点！</p>
+            <p>这里是我的线上自留地，存放着喜欢的照片和生活碎片。</p>
+            <p>想到什么就记录什么，随性更新，不受条条框框约束。</p>
+            <p>很高兴你来到这里，欢迎逛逛，期待和你交流！</p>
         </div>
-
         <!-- 爱好 -->
         <div class="card reveal" id="hobby">
-            <h1>我的爱好</h1>
-            <p class="subtitle">都是能让我开心的小事🥳</p>
+            <h1>我的快乐小宇宙</h1>
+            <p class="subtitle">这些小事，让我每天都有好心情</p>
             <div class="hobby-grid">
                 <div class="hobby-item">
                     <div class="hobby-icon">🌐</div>
-                    <div class="hobby-name">建站折腾</div>
-                    <div class="hobby-desc">学习前端与静态博客</div>
+                    <div class="hobby-name">建站玩耍</div>
+                    <div class="hobby-desc">敲敲代码，做做梦</div>
                 </div>
                 <div class="hobby-item">
                     <div class="hobby-icon">📖</div>
-                    <div class="hobby-name">阅读</div>
-                    <div class="hobby-desc">在书里遇见不同的人生</div>
+                    <div class="hobby-name">读书充电</div>
+                    <div class="hobby-desc">今天也被文字治愈</div>
                 </div>
                 <div class="hobby-item">
                     <div class="hobby-icon">📷</div>
-                    <div class="hobby-name">记录日常</div>
-                    <div class="hobby-desc">用照片留住光影与心情</div>
+                    <div class="hobby-name">拍照记录</div>
+                    <div class="hobby-desc">把心动瞬间存起来</div>
                 </div>
                 <div class="hobby-item">
-                    <div class="hobby-icon">☕</div>
-                    <div class="hobby-name">慢生活</div>
-                    <div class="hobby-desc">喜欢安静踏实的日常</div>
+                    <div class="hobby-icon">🚶</div>
+                    <div class="hobby-name">发呆散步</div>
+                    <div class="hobby-desc">慢一点也没关系</div>
                 </div>
             </div>
         </div>
-
         <!-- 照片 -->
         <div class="gallery reveal" id="gallery">
-            <h2>照片展示</h2>
+            <h2>拾光集</h2>
+            <p class="subtitle">收集散落人间的温柔光影</p>
             <div class="gallery-grid">
                 <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D1.jpg" alt="生活照片 1" loading="lazy"></div>
                 <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D2.jpg" alt="生活照片 2" loading="lazy"></div>
@@ -274,28 +255,24 @@
                 <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D10.jpg" alt="生活照片 10" loading="lazy"></div>
             </div>
         </div>
-
         <!-- 联系 -->
         <div class="card reveal" id="contact">
-            <h1>我是大漂亮</h1>
-            <p class="subtitle">都是独家风景✨</p>
+            <h1>来信有期</h1>
+            <p class="subtitle">静候一份不期而遇的问候</p>
             <div class="contact-links">
                 <a class="contact-link" href="mailto:xzn8885201314@gmail.com">✉️ 给我写信</a>
-<a class="contact-link" href="https://github.com/clpxmg520" target="_blank" rel="noopener">💻 去我小窝看看</a>
+                <a class="contact-link" href="https://github.com/clpxmg520" target="_blank" rel="noopener">💻 去我小窝看看</a>
             </div>
         </div>
     </div>
-
     <footer>
         © 2026 陈丽萍 · clpxmg520.github.io · 用 GitHub Pages 制作
     </footer>
-
     <!-- 背景音乐：把 music.mp3 上传到仓库根目录后即可播放 -->
     <audio id="bgm" loop>
         <source src="music.mp3" type="audio/mpeg">
     </audio>
     <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
-
     <!-- 图片放大预览层 -->
     <div class="lightbox" id="lightbox">
         <button class="lb-close" id="lbClose" title="关闭">✕</button>
@@ -304,7 +281,6 @@
         <button class="lb-btn lb-next" id="lbNext" title="下一张">›</button>
         <div class="lightbox-tip">点击空白处或按 Esc 关闭 · 键盘 ← → 切换</div>
     </div>
-
 <script>
     // ===== 音乐播放 =====
     const bgm = document.getElementById('bgm');
@@ -320,13 +296,11 @@
             musicBtn.textContent = '🎵';
         }
     });
-
     // ===== 相册放大预览 =====
     const galleryImgs = Array.from(document.querySelectorAll('.gallery-item img'));
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     let currentIndex = 0;
-
     function openLightbox(index) {
         currentIndex = index;
         lbImg.src = galleryImgs[currentIndex].src;
@@ -342,7 +316,6 @@
         currentIndex = (currentIndex + 1) % galleryImgs.length;
         lbImg.src = galleryImgs[currentIndex].src;
     }
-
     galleryImgs.forEach(function (img, i) {
         img.addEventListener('click', function () { openLightbox(i); });
     });
@@ -356,7 +329,6 @@
         if (e.key === 'ArrowLeft') showPrev();
         if (e.key === 'ArrowRight') showNext();
     });
-
     // ===== 深色模式 =====
     const themeBtn = document.getElementById('themeBtn');
     if (localStorage.getItem('theme') === 'dark') {
@@ -369,7 +341,6 @@
         themeBtn.textContent = isDark ? '☀️' : '🌙';
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
-
     // ===== 区块滚动淡入 =====
     const revealItems = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
@@ -385,7 +356,6 @@
     } else {
         revealItems.forEach(function (item) { item.classList.add('visible'); });
     }
-
     // ===== 相册逐张淡入 =====
     const galleryItems = document.querySelectorAll('.gallery-item');
     if ('IntersectionObserver' in window) {

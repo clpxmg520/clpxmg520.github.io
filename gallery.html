@@ -3,48 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>相册 · 陈丽萍的博客</title>
-    <meta name="description" content="陈丽萍博客的相册。">
+    <title>相册 | 陈丽萍的博客</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
-            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
-            background-color: #f8f9fa; color: #333; line-height: 1.7;
+            font-family: "Microsoft Yahei", sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
         }
-        header { background: #2c3e50; color: #fff; padding: 32px 20px; text-align: center; }
-        header h1 { font-size: 26px; }
-        header .desc { color: #ddd; margin-top: 6px; }
-        nav { background: #34495e; text-align: center; padding: 12px; }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 26px;
+        }
+        nav {
+            background: #34495e;
+            text-align: center;
+            padding: 12px;
+        }
         nav a {
-            color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px;
-            display: inline-block; padding: 4px 2px;
+            color: #fff;
+            text-decoration: none;
+            margin: 0 12px;
         }
-        nav a:hover { color: #3498db; }
-        nav a.active { color: #3498db; border-bottom: 2px solid #3498db; }
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-        .gallery { columns: 3; column-gap: 14px; }
-        .photo {
-            background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 14px;
-            break-inside: avoid; box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        nav a.active {
+            color: #3498db;
         }
-        .photo .ph {
-            width: 100%; display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 14px; min-height: 150px;
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 16px;
         }
-        .photo .caption { padding: 10px 12px; font-size: 14px; color: #555; }
-        .tip { color: #888; font-size: 14px; margin-bottom: 16px; }
-        footer { text-align: center; padding: 20px; color: #666; font-size: 14px; }
-        @media (max-width: 720px) { .gallery { columns: 2; } }
-        @media (max-width: 520px) {
-            nav a { margin: 0 8px; font-size: 14px; }
-            .gallery { columns: 1; }
+        h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        /* 瀑布流 */
+        .waterfall {
+            column-count: 3;
+            column-gap: 16px;
+        }
+        @media (max-width:768px) {
+            .waterfall {
+                column-count: 2;
+            }
+        }
+        @media (max-width:480px) {
+            .waterfall {
+                column-count: 1;
+            }
+        }
+        .waterfall-item {
+            break-inside: avoid;
+            margin-bottom:16px;
+            background:#fff;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 2px 8px #00000015;
+        }
+        .waterfall-item img {
+            width:100%;
+            display:block;
+        }
+        .desc {
+            padding:10px;
+            font-size:14px;
+            color:#555;
+        }
+        footer {
+            text-align:center;
+            padding:20px;
+            color:#666;
+            font-size:14px;
         }
     </style>
 </head>
 <body>
     <header>
-        <h1>📷 相册</h1>
-        <div class="desc">生活里的那些小画面</div>
+        <h1>陈丽萍的博客</h1>
     </header>
     <nav>
         <a href="index.html">首页</a>
@@ -52,37 +96,24 @@
         <a href="gallery.html" class="active">相册</a>
         <a href="about.html">关于我</a>
     </nav>
-
     <div class="container">
-        <p class="tip">相册还在整理中，下面是占位卡片；把照片放到仓库后，替换成对应的图片即可。</p>
-        <div class="gallery">
-            <div class="photo">
-                <div class="ph" style="background:#7fb3d3;min-height:180px;">🌅 风景</div>
-                <div class="caption">示例照片一</div>
+        <h2>📷 我的相册</h2>
+        <div class="waterfall">
+            <!-- 在这里增加图片，复制下面一块就可以新增照片 -->
+            <div class="waterfall-item">
+                <img src="https://picsum.photos/400/500" alt="照片">
+                <div class="desc">照片描述</div>
             </div>
-            <div class="photo">
-                <div class="ph" style="background:#e0a98d;min-height:130px;">🍰 日常</div>
-                <div class="caption">示例照片二</div>
+            <div class="waterfall-item">
+                <img src="https://picsum.photos/400/300" alt="照片">
+                <div class="desc">照片描述</div>
             </div>
-            <div class="photo">
-                <div class="ph" style="background:#9cc39a;min-height:160px;">🌿 随手拍</div>
-                <div class="caption">示例照片三</div>
-            </div>
-            <div class="photo">
-                <div class="ph" style="background:#b7a6d6;min-height:140px;">📚 阅读</div>
-                <div class="caption">示例照片四</div>
-            </div>
-            <div class="photo">
-                <div class="ph" style="background:#d98c8c;min-height:170px;">☕ 生活</div>
-                <div class="caption">示例照片五</div>
-            </div>
-            <div class="photo">
-                <div class="ph" style="background:#8fc7c2;min-height:150px;">✨ 记录</div>
-                <div class="caption">示例照片六</div>
+            <div class="waterfall-item">
+                <img src="https://picsum.photos/400/600" alt="照片">
+                <div class="desc">照片描述</div>
             </div>
         </div>
     </div>
-
     <footer>
         © 2026 陈丽萍 · clpxmg520.github.io
     </footer>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈丽萍的博客 · 首页</title>
+    <meta name="description" content="陈丽萍的个人博客，记录生活、分享所思。">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+            background-color: #f8f9fa; color: #333; line-height: 1.7;
+        }
+        header {
+            background: #2c3e50; color: #fff; padding: 40px 20px; text-align: center;
+        }
+        .avatar {
+            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            border: 3px solid #fff; margin-bottom: 16px;
+        }
+        h1 { font-size: 28px; }
+        .desc { color: #ddd; margin-top: 8px; }
+        nav { background: #34495e; text-align: center; padding: 12px; }
+        nav a {
+            color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px;
+            display: inline-block; padding: 4px 2px;
+        }
+        nav a:hover { color: #3498db; }
+        nav a.active { color: #3498db; border-bottom: 2px solid #3498db; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .card {
+            background: #fff; padding: 24px; border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08); margin-bottom: 20px;
+        }
+        .card h2 { margin-bottom: 12px; color: #2c3e50; }
+        .post-item { padding: 12px 0; border-bottom: 1px solid #eee; }
+        .post-item:last-child { border-bottom: 0; }
+        .post-item .meta { font-size: 13px; color: #888; margin-top: 4px; }
+        .more { display: inline-block; margin-top: 10px; color: #3498db; text-decoration: none; }
+        footer { text-align: center; padding: 20px; color: #666; font-size: 14px; }
+        @media (max-width: 520px) {
+            nav a { margin: 0 8px; font-size: 14px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/362454164?v=4" alt="陈丽萍的头像">
+        <h1>陈丽萍的博客</h1>
+        <div class="desc">记录生活 · 分享所思</div>
+    </header>
+    <nav>
+        <a href="index.html" class="active">首页</a>
+        <a href="posts.html">文章</a>
+        <a href="gallery.html">相册</a>
+        <a href="about.html">关于我</a>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>👋 欢迎来到我的博客</h2>
+            <p>这里是 clpxmg520 的个人站点，搭建在 GitHub Pages。我会在这里分享学习笔记、生活随想和日常记录，很高兴遇见你。</p>
+        </div>
+
+        <div class="card">
+            <h2>📝 最新文章</h2>
+            <div class="post-item">
+                <a href="posts.html">第一篇博客文章</a>
+                <div class="meta">2026-12-09 · 随笔</div>
+            </div>
+            <div class="post-item">
+                <a href="posts.html">从零搭建 GitHub Pages 个人网站</a>
+                <div class="meta">2026-12-08 · 建站笔记</div>
+            </div>
+            <a class="more" href="posts.html">查看全部文章 →</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 陈丽萍 · clpxmg520.github.io
+    </footer>
+</body>
+</html>

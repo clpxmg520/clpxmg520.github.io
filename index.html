@@ -1,84 +1,405 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陈丽萍的博客 · 首页</title>
-    <meta name="description" content="陈丽萍的个人博客，记录生活、分享所思。">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
-            background-color: #f8f9fa; color: #333; line-height: 1.7;
-        }
-        header {
-            background: #2c3e50; color: #fff; padding: 40px 20px; text-align: center;
-        }
-        .avatar {
-            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
-            border: 3px solid #fff; margin-bottom: 16px;
-        }
-        h1 { font-size: 28px; }
-        .desc { color: #ddd; margin-top: 8px; }
-        nav { background: #34495e; text-align: center; padding: 12px; }
-        nav a {
-            color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px;
-            display: inline-block; padding: 4px 2px;
-        }
-        nav a:hover { color: #3498db; }
-        nav a.active { color: #3498db; border-bottom: 2px solid #3498db; }
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-        .card {
-            background: #fff; padding: 24px; border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,.08); margin-bottom: 20px;
-        }
-        .card h2 { margin-bottom: 12px; color: #2c3e50; }
-        .post-item { padding: 12px 0; border-bottom: 1px solid #eee; }
-        .post-item:last-child { border-bottom: 0; }
-        .post-item .meta { font-size: 13px; color: #888; margin-top: 4px; }
-        .more { display: inline-block; margin-top: 10px; color: #3498db; text-decoration: none; }
-        footer { text-align: center; padding: 20px; color: #666; font-size: 14px; }
-        @media (max-width: 520px) {
-            nav a { margin: 0 8px; font-size: 14px; }
-            h1 { font-size: 24px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈丽萍的个人网站 | 记录生活，分享风景</title>
+<meta name="description" content="陈丽萍的个人主页，记录生活、分享风景与日常照片。">
+<meta name="robots" content="index,follow">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+        /* 整屏固定背景图：换成你自己的照片文件名即可 */
+        background: url('%E9%99%88%E4%B8%BD%E8%90%8D6.jpg') center center / cover no-repeat fixed;
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
+        background: rgba(255, 246, 236, 0.86);
+        color: #544a41;
+        line-height: 1.85;
+        letter-spacing: 0.3px;
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* ===== 顶部导航 ===== */
+    nav {
+        background: linear-gradient(90deg, #e8703a, #ffa552);
+        padding: 14px 24px;
+        box-shadow: 0 4px 16px rgba(232,112,58,0.3);
+        position: sticky; top: 0; z-index: 10;
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 8px;
+    }
+    nav .links { display: flex; flex-wrap: wrap; gap: 4px; }
+    nav a {
+        color: #fff; text-decoration: none; margin-right: 18px;
+        font-size: 15px; font-weight: 500; position: relative; transition: opacity .2s;
+    }
+    nav a::after {
+        content: ''; position: absolute; left: 0; bottom: -5px; width: 0; height: 2px;
+        background: rgba(255,255,255,.9); border-radius: 2px; transition: width .3s ease;
+    }
+    nav a:hover { opacity: .9; }
+    nav a:hover::after { width: 100%; }
+    .theme-btn {
+        background: rgba(255,255,255,.2); border: none; color: #fff;
+        width: 36px; height: 36px; border-radius: 50%; font-size: 17px;
+        cursor: pointer; line-height: 1; transition: background .3s, transform .4s;
+    }
+    .theme-btn:hover { background: rgba(255,255,255,.34); transform: rotate(20deg) scale(1.08); }
+
+    /* ===== 音乐按钮 ===== */
+    .music-btn {
+        position: fixed; right: 22px; bottom: 22px; width: 54px; height: 54px;
+        border-radius: 50%; border: none;
+        background: linear-gradient(135deg, #e8703a, #ffa552);
+        color: #fff; font-size: 22px; cursor: pointer;
+        box-shadow: 0 8px 20px rgba(232,112,58,.38); z-index: 99;
+        transition: transform .3s;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+    .music-btn.playing { animation: spin 4s linear infinite; }
+    @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+    .container { max-width: 940px; margin: 44px auto; padding: 0 20px; }
+
+    /* ===== 滚动淡入 ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .5s cubic-bezier(.22,.8,.3,1), transform .5s cubic-bezier(.22,.8,.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== 卡片 ===== */
+    .card {
+        background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+        border-radius: 18px; padding: 52px 44px;
+        box-shadow: 0 10px 30px rgba(232,112,58,.16);
+        text-align: center; margin-bottom: 28px;
+        border: 1px solid rgba(255,255,255,.7);
+        transition: background .4s ease, box-shadow .4s ease, transform .4s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(232,112,58,.22); }
+
+    h1 {
+        background: linear-gradient(90deg, #e8703a, #ffa552);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        font-size: 28px; font-weight: 600; letter-spacing: 1px; margin-bottom: 16px;
+    }
+    h2 { color: #d9631f; font-size: 21px; font-weight: 600; letter-spacing: .5px; margin-bottom: 18px; }
+    .subtitle { letter-spacing: 1.5px; font-size: 14px; color: #88776a; margin-bottom: 20px; }
+
+    .avatar {
+        width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+        border: 6px solid #fff2e6; box-shadow: 0 12px 30px rgba(232,112,58,.3);
+        margin-bottom: 24px;
+        animation: floatY 6s ease-in-out infinite, fadeIn 1s ease .2s both;
+    }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+
+    p { font-size: 16px; color: #544a41; letter-spacing: .4px; line-height: 1.95; margin-bottom: 12px; }
+
+    .btn {
+        display: inline-block; background: linear-gradient(90deg, #e8703a, #ffa552);
+        color: #fff; padding: 13px 32px; border-radius: 30px; text-decoration: none;
+        font-size: 15px; letter-spacing: .5px; margin-top: 16px;
+        box-shadow: 0 8px 18px rgba(232,112,58,.32); transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 28px rgba(232,112,58,.42); color:#fff; }
+
+    /* ===== 爱好网格 ===== */
+    .hobby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; margin-top: 24px; }
+    .hobby-item {
+        background: linear-gradient(135deg, #fff, #fff2e6); border-radius: 16px;
+        padding: 26px 14px; transition: transform .35s ease, box-shadow .35s ease;
+        box-shadow: 0 4px 14px rgba(232,112,58,.1);
+    }
+    .hobby-item:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 14px 28px rgba(232,112,58,.24); }
+    .hobby-icon { font-size: 32px; margin-bottom: 10px; display: inline-block; transition: transform .4s ease; }
+    .hobby-item:hover .hobby-icon { transform: scale(1.18) rotate(-6deg); }
+    .hobby-name { font-size: 15px; color: #d9631f; font-weight: 600; letter-spacing: .5px; margin-bottom: 6px; }
+    .hobby-desc { font-size: 13px; color: #8c7a6c; line-height: 1.7; margin-bottom: 0; }
+
+    /* ===== 相册瀑布流 ===== */
+    .gallery {
+        background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+        border-radius: 18px; padding: 40px 24px;
+        box-shadow: 0 10px 30px rgba(232,112,58,.16); margin-bottom: 28px;
+        border: 1px solid rgba(255,255,255,.7);
+    }
+    .gallery h2 { text-align: center; }
+    .gallery-grid { column-count: 2; column-gap: 14px; }
+    .gallery-item { break-inside: avoid; margin-bottom: 14px; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .gallery-item.show { opacity: 1; transform: translateY(0); }
+    .gallery-item img {
+        width: 100%; height: auto; display: block; border-radius: 14px;
+        box-shadow: 0 6px 16px rgba(232,112,58,.18); cursor: zoom-in;
+        transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .gallery-item img:hover { transform: scale(1.03); box-shadow: 0 14px 28px rgba(232,112,58,.32); }
+    @media (min-width: 760px) { .gallery-grid { column-count: 3; } .gallery { padding: 40px 32px; } }
+    @media (max-width: 400px) { .gallery-grid { column-count: 1; } .gallery { padding: 30px 16px; } }
+
+    /* ===== 联系按钮 ===== */
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
+    .contact-link {
+        display: inline-block; border: 2px solid #ffa552; color: #d9631f;
+        padding: 11px 26px; border-radius: 30px; text-decoration: none;
+        font-size: 15px; background: #fff; transition: all .35s ease;
+    }
+    .contact-link:hover {
+        background: linear-gradient(90deg, #e8703a, #ffa552); color: #fff;
+        border-color: transparent; transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(232,112,58,.3);
+    }
+
+    footer { text-align: center; padding: 36px; color: #7a6555; font-size: 13px; letter-spacing: .5px; }
+
+    /* ===== 图片放大预览 ===== */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: 92%; max-height: 86%; border-radius: 12px; box-shadow: 0 16px 50px rgba(0,0,0,.6); animation: zoomIn .28s cubic-bezier(.22,.8,.3,1); }
+    @keyframes zoomIn { from { transform: scale(.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .lb-btn {
+        position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px;
+        border-radius: 50%; border: none; background: rgba(255,255,255,.16); color: #fff;
+        font-size: 26px; line-height: 1; cursor: pointer; transition: background .25s;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,.3); }
+    .lb-prev { left: 16px; } .lb-next { right: 16px; }
+    .lb-close {
+        position: absolute; top: 18px; right: 20px; width: 40px; height: 40px; border-radius: 50%;
+        border: none; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; cursor: pointer;
+    }
+    .lb-close:hover { background: rgba(255,255,255,.3); }
+    .lightbox-tip { position: absolute; bottom: 22px; width: 100%; text-align: center; color: rgba(255,255,255,.6); font-size: 13px; pointer-events: none; }
+
+    /* ===== 深色模式 ===== */
+    body.dark { background: rgba(20,14,8,.9); color: #e0d2c4; }
+    body.dark nav { background: linear-gradient(90deg, #8a3f16, #a85a1f); }
+    body.dark .card, body.dark .gallery { background: rgba(42,30,19,.95); border-color: rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+    body.dark h1 { background: linear-gradient(90deg, #ffb26b, #ffd0a0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    body.dark h2 { color: #ffb26b; }
+    body.dark p { color: #e0d2c4; }
+    body.dark .subtitle { color: #b09a88; }
+    body.dark .avatar { border-color: #3b2919; }
+    body.dark .hobby-item, body.dark .contact-link { background: linear-gradient(135deg, #332416, #2a1d12); }
+    body.dark .hobby-name { color: #ffb26b; }
+    body.dark .hobby-desc { color: #b09a88; }
+    body.dark .contact-link { color: #ffb26b; border-color: #ffb26b; }
+    body.dark footer { color: #a08872; }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .reveal, .gallery-item { opacity: 1 !important; transform: none !important; }
+    }
+</style>
 </head>
 <body>
-    <header>
-        <img class="avatar" src="https://avatars.githubusercontent.com/u/362454164?v=4" alt="陈丽萍的头像">
-        <h1>陈丽萍的博客</h1>
-        <div class="desc">记录生活 · 分享所思</div>
-    </header>
     <nav>
-        <a href="index.html" class="active">首页</a>
-        <a href="posts.html">文章</a>
-        <a href="gallery.html">相册</a>
-        <a href="about.html">关于我</a>
+        <div class="links">
+            <a href="#home">首页</a>
+            <a href="#about">关于我</a>
+            <a href="#hobby">爱好</a>
+            <a href="#gallery">照片</a>
+            <a href="#contact">联系</a>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="切换深色模式">🌙</button>
     </nav>
 
     <div class="container">
-        <div class="card">
-            <h2>👋 欢迎来到我的博客</h2>
-            <p>这里是 clpxmg520 的个人站点，搭建在 GitHub Pages。我会在这里分享学习笔记、生活随想和日常记录，很高兴遇见你。</p>
+        <!-- 首页 -->
+        <div class="card reveal" id="home">
+            <h1>欢迎来到陈丽萍的个人网站</h1>
+            <p class="subtitle">记录生活，分享风景</p>
+            <img class="avatar" src="%E9%99%88%E4%B8%BD%E8%90%8D8.jpg" alt="个人头像">
+            <p>把日常的点滴记在这里，慢慢写，慢慢更新。</p>
+            <p>好好记录，好好生活。</p>
+            <a class="btn" href="#gallery">查看我的照片</a>
         </div>
 
-        <div class="card">
-            <h2>📝 最新文章</h2>
-            <div class="post-item">
-                <a href="posts.html">第一篇博客文章</a>
-                <div class="meta">2026-12-09 · 随笔</div>
+        <!-- 关于我 -->
+        <div class="card reveal" id="about">
+            <h1>关于我</h1>
+            <p>我是陈丽萍，一个喜欢记录、愿意折腾的人。</p>
+            <p>在这里分享建站笔记、阅读随想和生活照片，把零散的日子整理成喜欢的样子。</p>
+            <p>如果你也在学做个人网站，欢迎到 GitHub 上一起交流。</p>
+        </div>
+
+        <!-- 爱好 -->
+        <div class="card reveal" id="hobby">
+            <h1>我的爱好</h1>
+            <p class="subtitle">这些事情让我感到放松</p>
+            <div class="hobby-grid">
+                <div class="hobby-item">
+                    <div class="hobby-icon">🌐</div>
+                    <div class="hobby-name">建站折腾</div>
+                    <div class="hobby-desc">学习前端与静态博客</div>
+                </div>
+                <div class="hobby-item">
+                    <div class="hobby-icon">📖</div>
+                    <div class="hobby-name">阅读</div>
+                    <div class="hobby-desc">在书里遇见不同的人生</div>
+                </div>
+                <div class="hobby-item">
+                    <div class="hobby-icon">📷</div>
+                    <div class="hobby-name">记录日常</div>
+                    <div class="hobby-desc">用照片留住光影与心情</div>
+                </div>
+                <div class="hobby-item">
+                    <div class="hobby-icon">☕</div>
+                    <div class="hobby-name">慢生活</div>
+                    <div class="hobby-desc">喜欢安静踏实的日常</div>
+                </div>
             </div>
-            <div class="post-item">
-                <a href="posts.html">从零搭建 GitHub Pages 个人网站</a>
-                <div class="meta">2026-12-08 · 建站笔记</div>
+        </div>
+
+        <!-- 照片 -->
+        <div class="gallery reveal" id="gallery">
+            <h2>照片展示</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D1.jpg" alt="生活照片 1" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D2.jpg" alt="生活照片 2" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D3.jpg" alt="生活照片 3" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D4.jpg" alt="生活照片 4" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D5.jpg" alt="生活照片 5" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D6.jpg" alt="生活照片 6" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D7.jpg" alt="生活照片 7" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D8.jpg" alt="生活照片 8" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D9.jpg" alt="生活照片 9" loading="lazy"></div>
+                <div class="gallery-item"><img src="%E9%99%88%E4%B8%BD%E8%90%8D10.jpg" alt="生活照片 10" loading="lazy"></div>
             </div>
-            <a class="more" href="posts.html">查看全部文章 →</a>
+        </div>
+
+        <!-- 联系 -->
+        <div class="card reveal" id="contact">
+            <h1>联系我</h1>
+            <p class="subtitle">欢迎交流，随时给我留言</p>
+            <div class="contact-links">
+                <a class="contact-link" href="mailto:xzn8885201314@gmail.com">✉️ 邮箱</a>
+                <a class="contact-link" href="https://github.com/clpxmg520" target="_blank" rel="noopener">💻 GitHub</a>
+            </div>
         </div>
     </div>
 
     <footer>
-        © 2026 陈丽萍 · clpxmg520.github.io
+        © 2026 陈丽萍 · clpxmg520.github.io · 用 GitHub Pages 制作
     </footer>
+
+    <!-- 背景音乐：把 music.mp3 上传到仓库根目录后即可播放 -->
+    <audio id="bgm" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
+
+    <!-- 图片放大预览层 -->
+    <div class="lightbox" id="lightbox">
+        <button class="lb-close" id="lbClose" title="关闭">✕</button>
+        <button class="lb-btn lb-prev" id="lbPrev" title="上一张">‹</button>
+        <img id="lbImg" src="" alt="照片预览">
+        <button class="lb-btn lb-next" id="lbNext" title="下一张">›</button>
+        <div class="lightbox-tip">点击空白处或按 Esc 关闭 · 键盘 ← → 切换</div>
+    </div>
+
+<script>
+    // ===== 音乐播放 =====
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.addEventListener('click', function () {
+        if (bgm.paused) {
+            bgm.play().catch(() => {});
+            musicBtn.classList.add('playing');
+            musicBtn.textContent = '⏸';
+        } else {
+            bgm.pause();
+            musicBtn.classList.remove('playing');
+            musicBtn.textContent = '🎵';
+        }
+    });
+
+    // ===== 相册放大预览 =====
+    const galleryImgs = Array.from(document.querySelectorAll('.gallery-item img'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+        currentIndex = index;
+        lbImg.src = galleryImgs[currentIndex].src;
+        lbImg.alt = galleryImgs[currentIndex].alt || '照片预览';
+        lightbox.classList.add('show');
+    }
+    function closeLightbox() { lightbox.classList.remove('show'); }
+    function showPrev() {
+        currentIndex = (currentIndex - 1 + galleryImgs.length) % galleryImgs.length;
+        lbImg.src = galleryImgs[currentIndex].src;
+    }
+    function showNext() {
+        currentIndex = (currentIndex + 1) % galleryImgs.length;
+        lbImg.src = galleryImgs[currentIndex].src;
+    }
+
+    galleryImgs.forEach(function (img, i) {
+        img.addEventListener('click', function () { openLightbox(i); });
+    });
+    document.getElementById('lbClose').addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
+    document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); showPrev(); });
+    document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); showNext(); });
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('show')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+    });
+
+    // ===== 深色模式 =====
+    const themeBtn = document.getElementById('themeBtn');
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+        themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', function () {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        themeBtn.textContent = isDark ? '☀️' : '🌙';
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // ===== 区块滚动淡入 =====
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+    } else {
+        revealItems.forEach(function (item) { item.classList.add('visible'); });
+    }
+
+    // ===== 相册逐张淡入 =====
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    if ('IntersectionObserver' in window) {
+        const photoObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    const index = Array.prototype.indexOf.call(galleryItems, entry.target);
+                    entry.target.style.transitionDelay = Math.min(index, 8) * 50 + 'ms';
+                    entry.target.classList.add('show');
+                    photoObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        galleryItems.forEach(function (item) { photoObserver.observe(item); });
+    } else {
+        galleryItems.forEach(function (item) { item.classList.add('show'); });
+    }
+</script>
 </body>
 </html>

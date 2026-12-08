@@ -4,60 +4,100 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>关于我 · 陈丽萍的博客</title>
-    <meta name="description" content="关于陈丽萍。">
+    <meta name="description" content="关于陈丽萍：昵称、坐标、兴趣与联系方式。">
     <style>
+        :root{
+            --dark:#2c3e50; --dark-2:#3d566e; --blue:#3498db; --bg:#f8f9fa;
+            --paper:#fff; --ink:#2b2b2b; --soft:#7a7f85; --line:#eceff1;
+            --shadow:0 4px 18px rgba(44,62,80,.10); --radius:16px;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
-            background-color: #f8f9fa; color: #333; line-height: 1.7;
+            background: var(--bg); color: var(--ink); line-height: 1.75;
         }
-        header { background: #2c3e50; color: #fff; padding: 32px 20px; text-align: center; }
-        header h1 { font-size: 26px; }
-        header .desc { color: #ddd; margin-top: 6px; }
-        nav { background: #34495e; text-align: center; padding: 12px; }
-        nav a {
-            color: #fff; text-decoration: none; margin: 0 14px; font-size: 15px;
-            display: inline-block; padding: 4px 2px;
+        a { color: var(--blue); text-decoration: none; }
+        a:hover { color: #217ab8; }
+
+        nav {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--dark); text-align: center; padding: 14px 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.12);
         }
-        nav a:hover { color: #3498db; }
-        nav a.active { color: #3498db; border-bottom: 2px solid #3498db; }
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        nav a { color: #fff; margin: 0 15px; font-size: 15px; display: inline-block; padding: 4px 2px; }
+        nav a:hover { color: var(--blue); }
+        nav a.active { color: var(--blue); border-bottom: 2px solid var(--blue); }
+
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            color: #fff; text-align: center; padding: 44px 20px 36px;
+        }
+        .hero h1 { font-size: 28px; letter-spacing: 1px; }
+        .hero .desc { color: #d6dde3; margin-top: 8px; font-size: 16px; }
+        .hero .actions { margin-top: 22px; display: flex; gap: 14px; justify-content:center; flex-wrap: wrap; }
+        .btn {
+            display: inline-block; padding: 10px 22px; border-radius: 999px;
+            font-size: 15px; transition: all .2s;
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: #217ab8; color: #fff; }
+        .btn-ghost { border: 1px solid rgba(255,255,255,.55); color: #fff; }
+        .btn-ghost:hover { border-color: #fff; color: #fff; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 34px 20px; }
         .card {
-            background: #fff; padding: 28px; border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,.08); margin-bottom: 20px;
+            background: var(--paper); padding: 28px; border-radius: var(--radius);
+            box-shadow: var(--shadow); margin-bottom: 24px;
         }
-        .profile { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+        .section-title {
+            font-size: 21px; color: var(--dark); margin-bottom: 14px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .section-title::before { content:""; width: 6px; height: 20px; border-radius: 3px; background: var(--blue); }
+
+        .profile { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
         .profile img {
             width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
             border: 3px solid #f0f0f0;
         }
         .info { flex: 1; min-width: 220px; }
         .info .row { margin: 8px 0; color: #555; }
-        .info .row b { color: #2c3e50; display: inline-block; min-width: 64px; }
+        .info .row b { color: var(--dark); display: inline-block; min-width: 64px; }
         .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .tags span {
-            font-size: 13px; background: #ecf5fb; color: #3498db;
+            font-size: 13px; background: #ecf5fb; color: var(--blue);
             border-radius: 999px; padding: 4px 12px;
         }
-        .contact a { color: #3498db; text-decoration: none; }
-        footer { text-align: center; padding: 20px; color: #666; font-size: 14px; }
+        .card p { color: #555; }
+        .contact p { margin: 8px 0; }
+        footer { text-align: center; padding: 26px 20px; color: var(--soft); font-size: 14px; }
+
         @media (max-width: 520px) {
-            nav a { margin: 0 8px; font-size: 14px; }
+            nav a { margin: 0 9px; font-size: 14px; }
+            .hero { padding: 34px 18px 28px; }
+            .hero h1 { font-size: 23px; }
             .profile { flex-direction: column; text-align: center; }
+            .tags { justify-content: center; }
+            .card { padding: 20px; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>🙋 关于我</h1>
-        <div class="desc">很高兴认识你</div>
-    </header>
     <nav>
         <a href="index.html">首页</a>
         <a href="posts.html">文章</a>
         <a href="gallery.html">相册</a>
         <a href="about.html" class="active">关于我</a>
     </nav>
+
+    <header class="hero">
+        <h1>🙋 关于我</h1>
+        <div class="desc">很高兴认识你</div>
+        <div class="actions">
+            <a class="btn btn-primary" href="posts.html">查看文章</a>
+            <a class="btn btn-ghost" href="index.html">返回首页</a>
+        </div>
+    </header>
 
     <div class="container">
         <div class="card">
@@ -75,12 +115,12 @@
         </div>
 
         <div class="card">
-            <h2 style="color:#2c3e50;margin-bottom:12px;">个人简介</h2>
+            <h2 class="section-title">个人简介</h2>
             <p>我是陈丽萍，一个喜欢记录、乐于学习的人。这个博客搭在 GitHub Pages 上，用来沉淀读书笔记、建站折腾笔记和日常随笔。如果你也在学做个人网站，欢迎到 GitHub 上互相交流。</p>
         </div>
 
         <div class="card contact">
-            <h2 style="color:#2c3e50;margin-bottom:12px;">联系我</h2>
+            <h2 class="section-title">联系我</h2>
             <p>邮箱：<a href="mailto:xzn8885201314@gmail.com">xzn8885201314@gmail.com</a></p>
             <p>GitHub：<a href="https://github.com/clpxmg520" target="_blank" rel="noopener">github.com/clpxmg520</a></p>
         </div>

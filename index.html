@@ -176,6 +176,28 @@
         .gallery-grid { grid-template-columns: repeat(2, 1fr); }
         .gallery { padding: 30px 16px; }
     }
+    /* ===== PDF下载预览卡片 ===== */
+    .pdf-block {
+        background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+        border-radius: var(--radius-card); padding: 40px 24px;
+        box-shadow: var(--shadow-card); margin-bottom: 28px;
+        border: 1px solid rgba(255,255,255,.7);
+        text-align:center;
+    }
+    .pdf-block h2 { color:var(--orange); font-size:36px; margin:0 0 8px 0; }
+    .pdf-block .tip-text { color:#666; margin-bottom:24px; font-size:18px; }
+    .pdf-row {
+        background:#fff3e9; border-radius:16px;
+        display:flex; align-items:center; justify-content:space-between;
+        padding:16px 20px;
+    }
+    .pdf-name { font-size:22px; color:var(--orange); }
+    .pdf-link { color:#999; font-size:20px; text-decoration:none; }
+    /*深色模式适配PDF卡片*/
+    body.dark .pdf-block { background:rgba(42,30,19,.95); border-color:rgba(255,255,255,.08); }
+    body.dark .pdf-row { background:#332416; }
+    body.dark .pdf-name { color:#ffb26b; }
+    body.dark .pdf-block .tip-text { color:#b09a88; }
     /* ===== 联系按钮 ===== */
     .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
     .contact-link {
@@ -237,6 +259,7 @@
             <a href="#about">关于我</a>
             <a href="#hobby">爱好</a>
             <a href="#gallery">照片</a>
+            <a href="#pdf-section">文件</a>
             <a href="#contact">联系</a>
         </div>
         <button class="theme-btn" id="themeBtn" title="切换深色模式">🌙</button>
@@ -301,6 +324,15 @@
             <p class="subtitle">收集散落人间的温柔光影</p>
             <div class="gallery-grid" id="galleryContainer"></div>
         </div>
+        <!-- PDF预览区块 -->
+        <div class="pdf-block reveal" id="pdf-section">
+            <h2>小窝的资源屋</h2>
+            <p class="tip-text">点击贴心预览</p>
+            <div class="pdf-row">
+                <span class="pdf-name">📄 陈丽萍.pdf</span>
+                <a href="./陈丽萍.pdf" target="_blank" class="pdf-link">点击预览 ↓</a>
+            </div>
+        </div>
         <!-- 联系 -->
         <div class="card reveal" id="contact">
             <h1>来信有期</h1>
@@ -323,7 +355,7 @@
     <!-- 背景音乐：把 music.mp3 上传到仓库根目录后即可播放 -->
     <audio id="bgm" loop>
         <source src="music.mp3" type="audio/mpeg">
-    </audio>
+    
     <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
     <!-- 图片放大预览层 -->
     <div class="lightbox" id="lightbox">
@@ -336,7 +368,6 @@
 <script>
     // 标记 JS 已启用：仅在此标记下照片才先隐藏做淡入，保证 JS 失败时照片默认可见
     document.body.classList.add('js-animate');
-
     // ===== 自动生成 1～20 张照片 =====
     const totalPhoto = 20;
     const galleryContainer = document.getElementById('galleryContainer');

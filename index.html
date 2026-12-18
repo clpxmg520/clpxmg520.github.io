@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>陈丽萍的个人小窝 | 收集细碎欢喜，分享日常闪光</title>    
- <meta name="google-site-verification" content="gGaGla7mD23QNawB6fX9WeZ21V5zIUnB5-lZuJ7akLk" />                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
-<meta name="description" content="陈丽萍的个人小窝，收集日常碎片，记录生活里所有温柔与欢喜。">
+<title>陈丽萍的个人小窝｜拍照记录、生活随笔与建站日常</title>
+<meta name="google-site-verification" content="gGaGla7mD23QNawB6fX9WeZ21V5zIUnB5-lZuJ7akLk" />
+<meta name="description" content="陈丽萍的个人小窝，记录拍照碎片、生活随笔、建站心得，存放相册与个人日常，收集细碎欢喜。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://clpxmg520.github.io/">
 <!-- ===== 社交分享（OG / Twitter）标签 ===== -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="陈丽萍的个人小窝 | 收集细碎欢喜，分享日常闪光">
-<meta property="og:description" content="陈丽萍的个人小窝，收集日常碎片，记录生活里所有温柔与欢喜。">
+<meta property="og:title" content="陈丽萍的个人小窝｜拍照记录、生活随笔与建站日常">
+<meta property="og:description" content="陈丽萍的个人小窝，记录拍照碎片、生活随笔、建站心得，存放相册与个人日常，收集细碎欢喜。">
 <meta property="og:url" content="https://clpxmg520.github.io/">
 <meta property="og:image" content="https://clpxmg520.github.io/%E9%99%88%E4%B8%BD%E8%90%8D8.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="陈丽萍的个人小窝 | 收集细碎欢喜，分享日常闪光">
-<meta name="twitter:description" content="陈丽萍的个人小窝，收集日常碎片，记录生活里所有温柔与欢喜。">
+<meta name="twitter:title" content="陈丽萍的个人小窝｜拍照记录、生活随笔与建站日常">
+<meta name="twitter:description" content="陈丽萍的个人小窝，记录拍照碎片、生活随笔、建站心得，存放相册与个人日常，收集细碎欢喜。">
 <meta name="twitter:image" content="https://clpxmg520.github.io/%E9%99%88%E4%B8%BD%E8%90%8D8.jpg">
 <style>
     /* ===== 主题变量：换主题色只需改这里 ===== */
@@ -269,10 +269,10 @@
         <div class="card reveal" id="home">
             <h1>欢迎来到陈丽萍的个人小窝</h1>
             <p class="subtitle">收集日常碎片，储存所有浪漫✨</p>
-            <img class="avatar" src="%E9%99%88%E4%B8%BD%E8%90%8D8.jpg" alt="个人头像">
+            <img class="avatar" src="%E9%99%88%E4%B8%BD%E8%90%8D8.jpg" alt="陈丽萍头像">
             <p>在这里收集生活里的小美好，随心记录，慢慢分享。</p>
             <p>保持热爱，认真享受每一天✨</p>
-            <a class="btn" href="#gallery">看看我性感的照片呀 📸</a>
+            <a class="btn" href="#gallery">查看光影相册 📸</a>
         </div>
         <!-- 关于我 -->
         <div class="card reveal" id="about">
@@ -355,7 +355,7 @@
     <!-- 背景音乐：把 music.mp3 上传到仓库根目录后即可播放 -->
     <audio id="bgm" loop>
         <source src="music.mp3" type="audio/mpeg">
-    
+    </audio>
     <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
     <!-- 图片放大预览层 -->
     <div class="lightbox" id="lightbox">
@@ -372,6 +372,31 @@
     const totalPhoto = 20;
     const galleryContainer = document.getElementById('galleryContainer');
     const imgList = [];
+
+    // 每张照片对应的 alt 描述（一一对应第 1～20 张），自然描述、不堆砌关键词
+    const altTextList = [
+        "陈丽萍在公园户外留影",
+        "陈丽萍戴着墨镜的人像自拍",
+        "陈丽萍在路边的生活随拍",
+        "陈丽萍居家日常照片",
+        "陈丽萍在花草旁的留念照",
+        "陈丽萍户外散步随拍",
+        "陈丽萍休闲人像记录",
+        "陈丽萍阳光下的自拍",
+        "陈丽萍安静的日常人像",
+        "陈丽萍街边随手拍",
+        "陈丽萍在树下的人像记录",
+        "陈丽萍休闲出门随拍",
+        "陈丽萍午后人像留念",
+        "陈丽萍轻松日常自拍",
+        "陈丽萍户外游玩留影",
+        "陈丽萍生活化人像抓拍",
+        "陈丽萍漫步户外随拍",
+        "陈丽萍休闲时刻人像",
+        "陈丽萍清新日常记录",
+        "陈丽萍户外风景人像"
+    ];
+
     for (let i = 1; i <= totalPhoto; i++) {
         const src = '%E9%99%88%E4%B8%BD%E8%90%8D' + i + '.jpg';
         imgList.push(src);
@@ -379,7 +404,7 @@
         item.className = 'gallery-item';
         const img = document.createElement('img');
         img.src = src;
-        img.alt = '生活照片 ' + i;
+        img.alt = altTextList[i - 1];
         img.loading = 'lazy';
         img.dataset.index = i - 1;
         img.addEventListener('error', function () { img.style.display = 'none'; });
@@ -407,17 +432,19 @@
     function openLightbox(index) {
         currentIndex = index;
         lbImg.src = imgList[currentIndex];
-        lbImg.alt = '生活照片 ' + (currentIndex + 1);
+        lbImg.alt = altTextList[currentIndex];
         lightbox.classList.add('show');
     }
     function closeLightbox() { lightbox.classList.remove('show'); }
     function showPrev() {
         currentIndex = (currentIndex - 1 + imgList.length) % imgList.length;
         lbImg.src = imgList[currentIndex];
+        lbImg.alt = altTextList[currentIndex];
     }
     function showNext() {
         currentIndex = (currentIndex + 1) % imgList.length;
         lbImg.src = imgList[currentIndex];
+        lbImg.alt = altTextList[currentIndex];
     }
     galleryContainer.addEventListener('click', function (e) {
         const img = e.target.closest('img');
